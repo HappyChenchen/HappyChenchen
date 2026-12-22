@@ -1,6 +1,6 @@
 <img src="art/lake.gif" width="100%" alt="樱花树下，一只白猫坐在木栈桥上看湖。湖景随北京时间变化。">
 
-<h2>Hi, I’m happychenchen 👋</h2>
+<h2>Hi, I’m HappyChenchen 👋</h2>
 
 <p>我做的小工具里，有的帮忙记事，有的盯着额度，还有一只会在 Mac 桌面上跑来跑去。</p>
 
