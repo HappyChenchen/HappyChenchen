@@ -1,0 +1,33 @@
+name: Rosy Garden
+on:
+  workflow_dispatch:
+  schedule:
+    # 06:07, 09:07, 17:07 and 20:07 in Shanghai
+    - cron: '7 1,9,12,22 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scenes/render.py'
+      - '.github/workflows/garden.yml'
+permissions:
+  contents: write
+concurrency: rosy-garden
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scenes/render.py
+      - name: Update changed artwork
+        run: |
+          git add -- art/lake.gif art/garden.gif
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: 更新湖景和贡献花园'
+          git push
